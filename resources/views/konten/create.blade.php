@@ -55,8 +55,6 @@
                             <select name="status" class="form-control" required>
                                 <option value="">-- Pilih Status --</option>
                                 <option value="Rencana">Rencana</option>
-                                <option value="Editing">Editing</option>
-                                <option value="Posted">Posted</option>
                             </select>
                         </div>
 
