@@ -2,37 +2,81 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\konten;
+use App\Models\Konten;
 use Illuminate\Http\Request;
 
 class KontenController extends Controller
 {
     public function index()
-{
-    $konten = \App\Models\konten::all();
-    return view('konten.index', compact('konten'));
-
-    
-}
-
-public function store(Request $request)
     {
-        // 1. Validasi Input
+        $konten = Konten::all();
+        return view('konten.index', compact('konten'));
+    }
+
+    public function create()
+    {
+        return view('konten.create');
+    }
+
+    public function store(Request $request)
+    {
         $request->validate([
-            'judul'          => 'required|string|max:255',
-            'jenis_akun'     => 'required',
-            'platform'       => 'required',
+            'judul' => 'required',
+            'platform' => 'required',
+            'jenis_akun' => 'required',
             'tanggal_upload' => 'required|date',
-            'status'         => 'required',
-            'caption'        => 'required',
-            'catatan'        => 'nullable|string'
+            'status' => 'required',
+            'catatan' => 'required',
         ]);
 
-        // 2. Simpan ke Database
-        konten::create($request->all());
+        Konten::create([
+            'judul' => $request->judul,
+            'platform' => $request->platform,
+            'jenis_akun' => $request->jenis_akun,
+            'tanggal_upload' => $request->tanggal_upload,
+            'status' => $request->status,
+            'catatan' => $request->catatan,
+        ]);
 
-        // 3. Redirect kembali ke halaman index dengan pesan sukses
-        return redirect()->route('konten.index')
-                         ->with('success', 'Konten berhasil ditambahkan!');
+        return redirect()->route('konten.index')->with('success', 'Konten berhasil ditambahkan');
+    }
+
+    public function edit($id)
+    {
+        $konten = Konten::findOrFail($id);
+        return view('konten.edit', compact('konten'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'judul' => 'required',
+            'platform' => 'required',
+            'jenis_akun' => 'required',
+            'tanggal_upload' => 'required|date',
+            'status' => 'required',
+            'catatan' => 'required',
+        ]);
+
+        $konten = Konten::findOrFail($id);
+
+        $konten->update([
+            'judul' => $request->judul,
+            'platform' => $request->platform,
+            'jenis_akun' => $request->jenis_akun,
+            'tanggal_upload' => $request->tanggal_upload,
+            'status' => $request->status,
+            'catatan' => $request->catatan,
+        ]);
+
+        return redirect()->route('konten.index')->with('success', 'Konten berhasil diperbarui');
+    }
+
+    public function destroy($id)
+    {
+        $konten = Konten::findOrFail($id);
+        $konten->delete();
+
+        return redirect()->route('konten.index')->with('success', 'Konten berhasil dihapus');
     }
 }

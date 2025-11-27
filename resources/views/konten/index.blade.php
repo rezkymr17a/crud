@@ -42,6 +42,7 @@
                                     <th>Tgl Upload</th>
                                     <th>Status</th>
                                     <th>Aksi</th>
+                                    <th>Catatan</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -70,6 +71,7 @@
                                                 <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
                                             </form>
                                         </td>
+                                        <td>{{ $k->catatan }}</td>
                                     </tr>
                                 @empty
                                     <tr>
