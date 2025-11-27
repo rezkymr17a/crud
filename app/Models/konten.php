@@ -9,6 +9,7 @@ class konten extends Model
 {
     use HasFactory;
     protected $fillable = [
+        'user_id',
         'jenis_akun',
         'judul',
         'platform',

@@ -9,9 +9,11 @@ class KontenController extends Controller
 {
     public function index()
     {
-        $konten = Konten::all();
+        $konten = Konten::where('user_id', auth()->id())->get();
+    
         return view('konten.index', compact('konten'));
     }
+    
 
     public function create()
     {
@@ -30,6 +32,7 @@ class KontenController extends Controller
         ]);
 
         Konten::create([
+            'user_id' => auth()->id(),     // ← tambahkan ini!!
             'judul' => $request->judul,
             'platform' => $request->platform,
             'jenis_akun' => $request->jenis_akun,
@@ -43,7 +46,10 @@ class KontenController extends Controller
 
     public function edit($id)
     {
-        $konten = Konten::findOrFail($id);
+        $konten = Konten::where('id', $id)
+                        ->where('user_id', auth()->id())
+                        ->firstOrFail();
+    
         return view('konten.edit', compact('konten'));
     }
 
@@ -74,9 +80,12 @@ class KontenController extends Controller
 
     public function destroy($id)
     {
-        $konten = Konten::findOrFail($id);
+        $konten = Konten::where('id', $id)
+                        ->where('user_id', auth()->id())
+                        ->firstOrFail();
+    
         $konten->delete();
-
-        return redirect()->route('konten.index')->with('success', 'Konten berhasil dihapus');
+    
+        return redirect()->route('konten.index')->with('success', 'Data berhasil dihapus');
     }
 }

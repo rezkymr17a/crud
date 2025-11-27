@@ -7,8 +7,13 @@
             
             <div class="card border-0 shadow-sm rounded">
                 <div class="card-body">
-                    
+                    <a href="{{ route('logout') }}" 
+   onclick="return confirm('Yakin mau logout?')" 
+   class="btn btn-danger btn-sm">
+   Logout
+</a>
                     <h3 class="text-center my-4">Daftar Rencana Konten</h3>
+                    
                     
                     <a href="{{ route('konten.create') }}" class="btn btn-md btn-success mb-3 shadow">
                         + Tambah Konten
@@ -63,6 +68,8 @@
                                                 {{ $k->status }}
                                             </span>
                                         </td>
+
+                                        <td>{{ $k->catatan }}</td>
                                         <td class="text-center">
                                             <form onsubmit="return confirm('Apakah Anda Yakin ?');" action="{{ route('konten.destroy', $k->id) }}" method="POST">
                                                 <a href="{{ route('konten.edit', $k->id) }}" class="btn btn-sm btn-primary">Edit</a>
@@ -71,7 +78,6 @@
                                                 <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
                                             </form>
                                         </td>
-                                        <td>{{ $k->catatan }}</td>
                                     </tr>
                                 @empty
                                     <tr>
